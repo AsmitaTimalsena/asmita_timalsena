@@ -6,292 +6,272 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Asmita Timalsena</title>
 
-    <link href="https://fonts.googleapis.com/css?family=Istok+Web&display=swap" rel="stylesheet">
-    <style>
-        @media (max-width:768px) {
+    <script>
+        /* Apply saved / OS theme before first paint to avoid a flash */
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+                if (t) document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
+        })();
+    </script>
 
-            .project-box {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .project-image img {
-                max-width: 100%;
-            }
-
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Istok Web', sans-serif;
-            background-color: lightslategray;
-        }
-
-        .page {
-            max-width: 1100px;
-            margin: auto;
-            padding: 40px 20px;
-        }
-
-        .page-title {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-
-
-        .project-box {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #7fb4cf;
-            padding: 30px;
-            margin-bottom: 30px;
-            gap: 30px;
-        }
-
-        .project-box {
-            transition: 0.3s;
-        }
-
-        .project-box:hover {
-            transform: translateY(-5px);
-        }
-
-
-
-        .project-text {
-            flex: 2;
-        }
-
-        .project-text h2 {
-            margin-top: 0;
-        }
-
-
-
-        .project-image {
-            flex: 1;
-        }
-
-        .project-image img {
-            width: 100%;
-            border-radius: 6px;
-        }
-    </style>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Istok+Web:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
 </head>
 
 <body>
 
     <div class="page">
 
-        <h1 class="page-title">My Projects</h1>
+        <header class="header">
+            <div class="header-inner">
 
-        <div class="project-box" id="ajaisikam">
+                <div class="header-left">
+                    <h1><a href="index.html" style="text-decoration:none">Asmita Timalsena</a></h1>
+                    <p>Full Stack Developer</p>
+                </div>
 
-            <div class="project-text">
-                <h2>AjaiSikam: Mentoring Platform</h2>
-                <p>
-                    It is a mentorship matching platform that connects students and early-career individuals with
-                    experienced professionals, seniors, and researchers who are willing to guide them for free, without
-                    awkwardness or pressure.
+                <nav class="header-right" id="siteNav" aria-label="Main">
+                    <a href="index.html#about" class="nav-link">About</a>
+                    <a href="index.html#skills" class="nav-link">Skills</a>
+                    <a href="projects.html" class="nav-link" aria-current="page">Projects</a>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                    <a href="Asmita_Resume.pdf" class="nav-link">Resume</a>
+                </nav>
 
-                </p>
+                <div class="header-actions">
+                    <button type="button" class="icon-btn" id="themeToggle" aria-label="Dark mode" aria-pressed="false">
+                        <img src="images/darkmode.png" alt="" class="dark-mode-img">
+                    </button>
+                    <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu"
+                        aria-expanded="false" aria-controls="siteNav">
+                        <span class="bars"></span>
+                    </button>
+                </div>
 
-                <p>
-                    We describe our needs, AI understands it, and finds/recommends the right person.
+            </div>
+        </header>
 
-                </p>
-                <p>
-                    Developed using Django REST Framework, React, PostgreSQL, and Sentence Transformers,
-                    featuring JWT authentication, AI-based semantic matching, role-based dashboards, and real-time
-                    mentor recommendations.
-                </p>
-                <a href="https://ajaisikam-project.vercel.app/" target="_blank" class="view-more">View Live
-                    - Home Page</a>
+        <main class="projects-page">
+
+            <h2 class="page-title">My Projects</h2>
+
+            <div class="project-box" id="ajaisikam">
+
+                <div class="project-text">
+                    <h2>AjaiSikam: Mentoring Platform</h2>
+                    <p>
+                        It is a mentorship matching platform that connects students and early-career individuals with
+                        experienced professionals, seniors, and researchers who are willing to guide them for free, without
+                        awkwardness or pressure.
+                    </p>
+
+                    <p>
+                        We describe our needs, AI understands it, and finds/recommends the right person.
+                    </p>
+                    <p>
+                        Developed using Django REST Framework, React, PostgreSQL, and Sentence Transformers,
+                        featuring JWT authentication, AI-based semantic matching, role-based dashboards, and real-time
+                        mentor recommendations.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://ajaisikam-project.vercel.app/" target="_blank" rel="noopener"
+                            class="view-more">View Live
+                            - Home Page</a>
+                    </div>
                 </div>
 
                 <div class="project-image">
-                    <img src="images/ajaisikam.png" alt="Chitto Order" height="100px"  >
+                    <img src="images/ajaisikam.png" alt="AjaiSikam: Mentoring Platform">
                 </div>
 
-            
-        </div>
+            </div>
 
-        <div class="project-box" id="quote">
+            <div class="project-box" id="quote-companion">
 
-            <div class="project-text">
-                <h2>Quote Companion</h2>
-                <p>
-                    Developed a full-stack AI-powered quote generation web application using
-                    Django REST Framework, React, PostgreSQL, Docker, and Gemini API, enabling mood-based
-                    quote generation, and community quote management. Deployed backend and db on Render,
-                    frontend on Vercel with CICD.
+                <div class="project-text">
+                    <h2>Quote Companion</h2>
+                    <p>
+                        Developed a full-stack AI-powered quote generation web application using
+                        Django REST Framework, React, PostgreSQL, Docker, and Gemini API, enabling mood-based
+                        quote generation, and community quote management. Deployed backend and db on Render,
+                        frontend on Vercel with CICD.
+                    </p>
 
-
-                </p>
-
-                <p>
-                    We describe our mood, AI understands it, and generates quotes based on that.
-
-                </p>
-                <p>
-                    Includes Community Quote Contribution allowing user to add their own quotes.
-                </p>
-                <a href="https://quote-api-gilt.vercel.app/" target="_blank" class="view-more">View Live
-                    - Home Page</a>
-
-                </div>
-                    <div class="project-image">
-                    <img src="images/quote-companion.png" alt="Chitto Order" height="300px">
+                    <p>
+                        We describe our mood, AI understands it, and generates quotes based on that.
+                    </p>
+                    <p>
+                        Includes Community Quote Contribution allowing user to add their own quotes.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://quote-api-gilt.vercel.app/" target="_blank" rel="noopener"
+                            class="view-more">View Live
+                            - Home Page</a>
+                    </div>
                 </div>
 
-            
-        </div>
-
-        <div class="project-box" id="taxation">
-
-            <div class="project-text">
-                <h2>Taxation System Nepal</h2>
-                <p>
-                    A group collaboration project to develop a full-stack tax
-                    administration system using Django REST Framework, React, and PostgreSQL, streamlining
-                    digital tax management and user services.
-
-                </p>
-
-                <a href="https://github.com/AsmitaTimalsena/Taxation-system-nepal" target="_blank"
-                    class="view-more">View Project
-                </a>
+                <div class="project-image">
+                    <img src="images/quote-companion.png" alt="Quote Companion" loading="lazy">
+                </div>
 
             </div>
 
-            <div class="project-image">
-                <img src="images/taxation-system.png" alt="Chitto Order" height="300px">
+            <div class="project-box" id="taxation">
+
+                <div class="project-text">
+                    <h2>Taxation System Nepal</h2>
+                    <p>
+                        A group collaboration project to develop a full-stack tax
+                        administration system using Django REST Framework, React, and PostgreSQL, streamlining
+                        digital tax management and user services.
+                    </p>
+
+                    <div class="project-links">
+                        <a href="https://github.com/AsmitaTimalsena/Taxation-system-nepal" target="_blank"
+                            rel="noopener" class="view-more">View Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-image">
+                    <img src="images/taxation-system.png" alt="Taxation System Nepal" loading="lazy">
+                </div>
+
             </div>
 
-        </div>
+            <div class="project-box" id="sc-taker">
 
+                <div class="project-text">
+                    <h2>Auto Screenshot Taker Tool</h2>
+                    <p>
+                        Developed and published a Python automation package on PyPI that
+                        captures screenshots at customizable intervals and automatically saves them in user-defined
+                        formats and locations.
+                    </p>
 
-        <div class="project-box" id="sc-taker">
+                    <div class="project-links">
+                        <a href="https://pypi.org/project/auto-screenshot-tool-asmita/" target="_blank"
+                            rel="noopener" class="view-more">View
+                            Project
+                        </a>
+                    </div>
+                </div>
 
-            <div class="project-text">
-                <h2>Auto Screenshot Taker Tool</h2>
-                <p>
-                    Developed and published a Python automation package on PyPI that
-                    captures screenshots at customizable intervals and automatically saves them in user-defined
-                    formats and locations.
-                </p>
-
-                <a href="https://pypi.org/project/auto-screenshot-tool-asmita/" target="_blank" class="view-more">View
-                    Project
-                </a>
+                <div class="project-image">
+                    <img src="images/sc-taker.png" alt="Auto Screenshot Taker Tool" loading="lazy">
+                </div>
 
             </div>
 
-            <div class="project-image">
-                <img src="images/sc-taker.png" alt="Chitto Order" height="300px">
+            <div class="project-box" id="chitto-order">
+
+                <div class="project-text">
+                    <h2>Chitto Order</h2>
+                    <p>
+                        Chitto Order is a web-based system that allows customers to scan a QR code
+                        and access a restaurant menu directly in their browser without installing
+                        any application. Customers can place orders with quantity selection,
+                        remarks, and automatic total calculation.
+                    </p>
+
+                    <p>
+                        Staff are provided with an interface to efficiently manage orders,
+                        including editing and deleting orders. Built using Flask, MySQL,
+                        HTML, JavaScript and Tailwind CSS, the system improves both
+                        customer experience and restaurant workflow.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://myhomelyrestaurant.pythonanywhere.com/menu" target="_blank" rel="noopener"
+                            class="view-more">View Live
+                            - Customer Side</a>
+                        <a href="https://myhomelyrestaurant.pythonanywhere.com/orders" target="_blank"
+                            rel="noopener" class="view-more">View
+                            Live - Staff Side</a>
+                    </div>
+                </div>
+
+                <div class="project-image">
+                    <img src="images/chitto-order.png" alt="Chitto Order" loading="lazy">
+                </div>
+
             </div>
 
-        </div>
+            <div class="project-box" id="traffic-simulation">
 
+                <div class="project-text">
+                    <h2>Optimizing Traffic Flow</h2>
 
+                    <p>
+                        This research-based simulation project explores the impact of
+                        introducing dedicated motorcycle lanes in Kathmandu.
+                    </p>
 
-        <div class="project-box" id="chitto-order">
+                    <p>
+                        Built using Python and Pygame, the project compares two
+                        scenarios: the current shared-lane system and a proposed
+                        dedicated-lane system.
+                    </p>
 
-            <div class="project-text">
-                <h2>Chitto Order</h2>
-                <p>
-                    Chitto Order is a web-based system that allows customers to scan a QR code
-                    and access a restaurant menu directly in their browser without installing
-                    any application. Customers can place orders with quantity selection,
-                    remarks, and automatic total calculation.
-                </p>
+                    <p>
+                        Simulation results showed improved traffic flow,
+                        increased average speeds, reduced congestion,
+                        and fewer collision risks when motorcycle lanes
+                        were separated.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/AsmitaTimalsena/traffic_simulation_fyp_Project" target="_blank"
+                            rel="noopener" class="view-more">View
+                            Project
+                        </a>
+                    </div>
+                </div>
 
-                <p>
-                    Staff are provided with an interface to efficiently manage orders,
-                    including editing and deleting orders. Built using Flask, MySQL,
-                    HTML, JavaScript and Tailwind CSS, the system improves both
-                    customer experience and restaurant workflow.
-                </p>
-                <a href="https://myhomelyrestaurant.pythonanywhere.com/menu" target="_blank" class="view-more">View Live
-                    - Customer Side</a>
-                <a href="https://myhomelyrestaurant.pythonanywhere.com/orders" target="_blank" class="view-more">View
-                    Live - Staff Side</a>
+                <div class="project-image">
+                    <img src="images/traffic-simulation.png" alt="Traffic Simulation" loading="lazy">
+                </div>
+
             </div>
 
-            <div class="project-image">
-                <img src="images/chitto-order.png" alt="Chitto Order" height="300px">
+            <div class="project-box" id="selilac">
+
+                <div class="project-text">
+                    <h2>Selilac E-Commerce Website</h2>
+
+                    <p>
+                        Selilac is an online plant-selling platform designed to make
+                        buying and selling indoor and outdoor plants easier and more
+                        accessible.
+                    </p>
+
+                    <p>
+                        Built using HTML, CSS, JavaScript, jQuery, and PHP,
+                        the platform focuses on simplicity, efficient transactions,
+                        and promoting gardening culture.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/AsmitaTimalsena/Selilac_nursery" target="_blank" rel="noopener"
+                            class="view-more">View
+                            Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-image">
+                    <img src="images/selilac.png" alt="Selilac Website" loading="lazy">
+                </div>
+
             </div>
 
-        </div>
-
-
-
-        <div class="project-box" id="traffic-simulation">
-
-            <div class="project-text">
-                <h2>Optimizing Traffic Flow</h2>
-
-                <p>
-                    This research-based simulation project explores the impact of
-                    introducing dedicated motorcycle lanes in Kathmandu.
-                </p>
-
-                <p>
-                    Built using Python and Pygame, the project compares two
-                    scenarios: the current shared-lane system and a proposed
-                    dedicated-lane system.
-                </p>
-
-                <p>
-                    Simulation results showed improved traffic flow,
-                    increased average speeds, reduced congestion,
-                    and fewer collision risks when motorcycle lanes
-                    were separated.
-                </p>
-                <a href="https://github.com/AsmitaTimalsena/traffic_simulation_fyp_Project" target="_blank" class="view-more">View
-                    Project
-                </a>
-            </div>
-
-            <div class="project-image">
-                <img src="images/traffic-simulation.png" alt="Traffic Simulation">
-            </div>
-
-        </div>
-
-
-        <div class="project-box" id="selilac">
-
-            <div class="project-text">
-                <h2>Selilac E-Commerce Website</h2>
-
-                <p>
-                    Selilac is an online plant-selling platform designed to make
-                    buying and selling indoor and outdoor plants easier and more
-                    accessible.
-                </p>
-
-                <p>
-                    Built using HTML, CSS, JavaScript, jQuery, and PHP,
-                    the platform focuses on simplicity, efficient transactions,
-                    and promoting gardening culture.
-                </p>
-                <a href="https://github.com/AsmitaTimalsena/Selilac_nursery" target="_blank" class="view-more">View
-                    Project
-                </a>
-            </div>
-
-            <div class="project-image">
-                <img src="images/selilac.png" alt="Selilac Website">
-            </div>
-
-        </div>
+        </main>
 
     </div>
 
+    <script src="js/main.js"></script>
 </body>
 
 </html>
